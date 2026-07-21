@@ -1,0 +1,89 @@
+{
+  "name": "@nicia-ai/prose-diff",
+  "version": "0.1.0",
+  "description": "Pure, zero-IO markdown block-diff engine: parse markdown into blocks, match block identity across edits and moves, and compute byte-faithful block-level suggestion hunks.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:api-report": "pnpm build && api-extractor run -c api-extractor.json",
+    "api-report:update": "pnpm build && api-extractor run --local -c api-extractor.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "keywords": [
+    "markdown",
+    "diff",
+    "mdast",
+    "remark",
+    "block-diff",
+    "text-diff"
+  ],
+  "author": "Nicia AI, Inc.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicia-ai/prose-diff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nicia-ai/prose-diff/issues"
+  },
+  "homepage": "https://github.com/nicia-ai/prose-diff#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mdast-util-to-string": "4.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.0"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.31.0",
+    "@eslint/js": "^10.0.1",
+    "@microsoft/api-extractor": "^7.58.11",
+    "@types/mdast": "4.0.4",
+    "@types/node": "^24.13.2",
+    "@vitest/eslint-plugin": "^1.6.23",
+    "eslint": "^10.7.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-functional": "^10.0.0",
+    "eslint-plugin-simple-import-sort": "^13.0.0",
+    "fast-check": "4.9.0",
+    "prettier": "^3.9.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.65.0",
+    "vitest": "^4.1.10"
+  },
+  "packageManager": "pnpm@10.34.5"
+}

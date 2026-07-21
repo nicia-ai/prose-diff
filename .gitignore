@@ -1,0 +1,9 @@
+dist/
+coverage/
+node_modules
+.npmrc
+.DS_Store
+.tmp-release/
+*.log
+.env
+.env*.local
