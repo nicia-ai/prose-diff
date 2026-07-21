@@ -1,6 +1,6 @@
 {
   "name": "@nicia-ai/prose-diff",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pure, zero-IO markdown block-diff engine: parse markdown into blocks, match block identity across edits and moves, and compute byte-faithful block-level suggestion hunks.",
   "type": "module",
   "main": "./dist/index.cjs",
