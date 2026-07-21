@@ -50,6 +50,17 @@ npm install @nicia-ai/prose-diff
   `---`-fenced YAML frontmatter block, or `0` when there is none. The
   shared boundary both `block-parse` and `suggestion` tile the document
   against.
+- **`lineDiff` / `diffSequences`** (`diff`) — a small line-level LCS diff
+  for rendering a prose diff (`added` / `removed` / `same` lines), plus
+  the generic sequence-diff engine it's built on (`equal(i, j)` compares
+  any two indexable sequences, not just lines — the same engine also
+  drives change-flash-style "what moved" detection).
+
+Two-layer pipeline: `diffToHunks` gives block-granular hunks (a whole
+paragraph/list-item/etc. replaced, inserted, or deleted); run `lineDiff`
+on a hunk's base/proposed text (`markdown.slice(hunk.baseStart,
+hunk.baseEnd)` vs `hunk.proposedText`) to get the line-level highlight
+*within* that hunk. Consumers typically pair both rather than picking one.
 
 See `src/index.ts` for the full exported surface.
 
@@ -85,9 +96,11 @@ pnpm version-packages    # bump version + changelog from pending changesets
 pnpm release             # build and `changeset publish`
 ```
 
-`pnpm release` requires npm publish credentials for the `@nicia-ai` scope
-(`npm login`, or `NPM_TOKEN` in CI). The exact one-shot command once
-credentials are available:
+CI publishes via npm's OIDC trusted publishing (`.github/workflows/release.yml`,
+mirroring TypeGraph) — no stored npm token, but it requires a trusted
+publisher configured for the `@nicia-ai` scope on npmjs.com first. Until
+that's set up (or for a manual release), the exact one-shot command with
+local npm publish credentials:
 
 ```bash
 pnpm build && npm publish --access public

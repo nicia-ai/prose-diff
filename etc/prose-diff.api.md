@@ -80,6 +80,22 @@ export function computeProposalOutcome(status: ProposalStatus, hunks: readonly R
 export const CREATE_PROPOSAL_BASE_VERSION = 0;
 
 // @public (undocumented)
+export type DiffLine = Readonly<{
+    tag: "same" | "added" | "removed";
+    text: string;
+}>;
+
+// @public (undocumented)
+export type DiffOp = Readonly<{
+    tag: "same" | "removed" | "added";
+    aIndex: number;
+    bIndex: number;
+}>;
+
+// @public (undocumented)
+export function diffSequences(aLength: number, bLength: number, equal: (i: number, j: number) => boolean): DiffOp[];
+
+// @public (undocumented)
 export function diffSuggestion(base: string, proposed: string): SuggestionDiff;
 
 // @public (undocumented)
@@ -114,6 +130,9 @@ export type Id<B extends string> = string & Branded<B>;
 export function isCreateProposal(row: Readonly<{
     baseDocVersion: number;
 }>): boolean;
+
+// @public (undocumented)
+export function lineDiff(before: string, after: string): DiffLine[];
 
 // @public (undocumented)
 export function matchBlocks(input: Readonly<{

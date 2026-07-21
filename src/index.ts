@@ -20,6 +20,7 @@ export {
   type ParsedBlock,
   processor,
 } from "./block-parse";
+export { type DiffLine, type DiffOp, diffSequences, lineDiff } from "./diff";
 export { frontmatterLength } from "./frontmatter";
 export { asBlockId, type BlockId, type Id } from "./ids";
 export {
