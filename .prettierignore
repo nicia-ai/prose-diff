@@ -1,0 +1,6 @@
+*.md
+dist/
+coverage/
+pnpm-lock.yaml
+etc/
+node_modules
