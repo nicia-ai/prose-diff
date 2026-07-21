@@ -47,6 +47,7 @@ jobs:
           publish: pnpm release
           createGithubReleases: true
         env:
+          # npm trusted publishing (OIDC) via GitHub Actions.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Provenance currently requires a public source repository.
           NPM_CONFIG_PROVENANCE: ${{ github.event.repository.private != true }}
